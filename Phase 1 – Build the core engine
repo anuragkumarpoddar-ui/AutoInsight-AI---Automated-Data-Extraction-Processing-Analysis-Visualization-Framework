@@ -1,0 +1,25 @@
+import pandas as pd
+from pathlib import Path
+
+def extract_data(file_path):
+
+    file = Path(file_path)
+    extension = file.suffix.lower()
+
+    if extension == ".csv":
+        return pd.read_csv(file)
+
+    elif extension in [".xlsx", ".xls"]:
+        return pd.read_excel(file)
+
+    elif extension == ".json":
+        return pd.read_json(file)
+
+    else:
+        raise ValueError("Unsupported file format")
+
+data = extract_data("sales_data.csv")
+
+print(data.head())
+print(data.shape)
+print(data.info())
